@@ -24,8 +24,12 @@ cal$minh
 teeth_efa <- teeth_std %>%
   efourier(nb.h=10, norm = FALSE)
 teeth_pca <- PCA(teeth_efa)
-plot_PCA(teeth_pca,~group) 
+png("figures/pca_group.png", width = 2000, height = 1600, res = 250)
+plot_PCA(teeth_pca,~group)
+dev.off()
+png("figures/pca_position.png", width = 2000, height = 1600, res = 250)
 plot_PCA(teeth_pca,~position)
+dev.off()
 
 #Permutation Testing
 perm <- adonis2(teeth_efa$coe~group*position,
@@ -110,11 +114,13 @@ apply(boot, 2, quantile, c(0.025, 0.975))
 diff_boot <- boot[, "hubbelli_modern"] - boot[, "hastalis_hubbelli"]
 obs["hubbelli_modern"] - obs["hastalis_hubbelli"]   
 quantile(diff_boot, c(0.025, 0.975))                 
-mean(diff_boot > 0)                                  
+mean(diff_boot > 0)  
 
+png("figures/bootstrap.png", width = 2000, height = 1600, res = 250)
 boxplot(boot[, 1:2], names = c("hastalis -> hubbelli", "hubbelli -> modern"),
         ylab = "Distance between mean shapes")
 points(1:2, obs[1:2], pch = 19, col = "red")
+dev.off()
 
 
 
